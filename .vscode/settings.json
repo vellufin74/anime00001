@@ -1,0 +1,12 @@
+{
+    "atlascode.jira.jqlList": [
+        {
+            "id": "58519f1a-594e-4f5d-ac22-3f8a4ca1fc2f",
+            "siteId": "e1fef11c-3044-44dc-bccf-08f23f288da1",
+            "name": "Animeprojkti only",
+            "query": "project = AN ORDER BY created DESC",
+            "enabled": true,
+            "monitor": true
+        }
+    ]
+}
