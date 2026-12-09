@@ -40,3 +40,22 @@ btools.viimeistele_aikuinen_anatomia_ja_iho(
 bpy.data.objects.remove(cam, do_unlink=True)
 bpy.data.objects.remove(light, do_unlink=True)
 bpy.ops.wm.save_as_mainfile(filepath="C:/GitHub/GitHub_Clone/anime00001/02_Valmiit_Perushahmot/Ihmiset/girl0001_pohja.blend")
+
+# Lähikuva viistosti alakulmasta + pehmeä alavalo haarovälin tarkistukseen
+cam.location = (0.28, -0.75, 0.58)
+cam.rotation_euler = (math.radians(114), 0, math.radians(20))
+cam.data.lens = 65
+
+bpy.ops.object.light_add(type='AREA', location=(0.0, -0.65, 0.35), rotation=(math.radians(135), 0, 0))
+alavalo = bpy.context.active_object
+alavalo.data.energy = 85
+alavalo.data.size = 0.8
+
+bpy.context.scene.render.filepath = "C:/GitHub/GitHub_Clone/anime00001/esikatselu_nivuset.png"
+bpy.ops.render.render(write_still=True)
+
+# Siivotaan kaikki väliaikaiset kamerat ja valot ennen peruspohjan tallennusta
+bpy.data.objects.remove(cam, do_unlink=True)
+bpy.data.objects.remove(light, do_unlink=True)
+bpy.data.objects.remove(alavalo, do_unlink=True)
+bpy.ops.wm.save_as_mainfile(filepath="C:/GitHub/GitHub_Clone/anime00001/02_Valmiit_Perushahmot/Ihmiset/girl0001_pohja.blend")
