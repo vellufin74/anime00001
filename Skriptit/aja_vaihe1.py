@@ -37,18 +37,19 @@ btools.viimeistele_aikuinen_anatomia_ja_iho(
     "C:/GitHub/GitHub_Clone/anime00001/esikatselu_vaihe1_korjattu.png"
 )
 
-# 2. Lähikuva viistosti alakulmasta haarovälin tarkistukseen
-cam.location = (0.28, -0.75, 0.58)
-cam.rotation_euler = (math.radians(114), 0, math.radians(20))
-cam.data.lens = 65
+# 2. Lähikuva jyrkästi alaviistosta + pehmeä sivuvalo (ei ylivalota)
+cam.location = (0.14, -0.55, 0.28)
+cam.rotation_euler = (math.radians(132), 0, math.radians(14))
+cam.data.lens = 70
 
-bpy.ops.object.light_add(type='AREA', location=(0.0, -0.65, 0.35), rotation=(math.radians(135), 0, 0))
+bpy.ops.object.light_add(type='AREA', location=(0.45, -0.55, 0.25), rotation=(math.radians(125), 0, math.radians(40)))
 alavalo = bpy.context.active_object
-alavalo.data.energy = 85
+alavalo.data.energy = 35
 alavalo.data.size = 0.8
 
 bpy.context.scene.render.filepath = "C:/GitHub/GitHub_Clone/anime00001/esikatselu_nivuset.png"
 bpy.ops.render.render(write_still=True)
+
 
 # 3. Siivotaan väliaikaiset kamerat ja valot ja tallennetaan puhdas peruspohja
 bpy.data.objects.remove(cam, do_unlink=True)

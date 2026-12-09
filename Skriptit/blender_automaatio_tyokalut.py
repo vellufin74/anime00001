@@ -1,4 +1,5 @@
 import bpy
+import math
 import os
 
 
@@ -221,21 +222,24 @@ def viimeistele_aikuinen_anatomia_ja_iho(vartalo_obj, kasvot_obj=None, tallennus
                 pue_vaate_hahmolle(vartalo_obj, armature, areola, on_alusvaate=False)
                 pue_vaate_hahmolle(vartalo_obj, armature, nipukka, on_alusvaate=False)
 
-    # 5. Alakerran sijainti nostettu suoraan haarovälin pohjaan (crotch_z + 0.045)
-    haarovali_pisteet = [v.co for v in mesh.vertices if abs(v.co.x) <= 0.012 and -0.03 <= v.co.y <= 0.03 and 0.88 <= v.co.z <= 0.95]
-    crotch_z = min((p.z for p in haarovali_pisteet), default=0.905)
+    # 5. Alakerran sijainti tiiviisti ihon myötäisesti (takapää ylös ihoon +28° kulmalla)
+    haarovali_pisteet = [v.co for v in mesh.vertices if abs(v.co.x) <= 0.012 and -0.03 <= v.co.y <= 0.03 and 0.85 <= v.co.z <= 0.94]
+    crotch_z = min((p.z for p in haarovali_pisteet), default=0.875)
 
     for puoli, merkki in [("Vasen", 1.0), ("Oikea", -1.0)]:
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=0.010, location=(merkki * 0.0045, -0.008, crotch_z + 0.045))
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=0.010, location=(merkki * 0.0044, -0.008, crotch_z + 0.018))
         labia = bpy.context.active_object
         labia.name = f"Anatomia_Osa_Lantio_{puoli}"
-        labia.scale = (0.42, 1.65, 0.55)
-        bpy.ops.object.transform_apply(scale=True)
+        labia.scale = (0.45, 1.65, 0.42)
+        labia.rotation_euler = (math.radians(28), 0, 0)  # Nousee taaksepäin haarovälin kaarta pitkin ihoon
+        bpy.ops.object.transform_apply(scale=True, rotation=True)
         bpy.ops.object.shade_smooth()
         labia.data.materials.append(yksityiskohta_mat)
 
         if armature:
             pue_vaate_hahmolle(vartalo_obj, armature, labia, on_alusvaate=False)
+
+
 
     # 6. Tallennus ja esikatselurenderöinti
     if tallennuspolku:
