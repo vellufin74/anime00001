@@ -95,14 +95,16 @@ def kiinnita_ihopisteeseen_vertex_parent(koru_obj, vartalo_obj):
 
 
 def tee_lapikuultava_nailon(materiaali, alpha_arvo=0.45, vari=(0.05, 0.05, 0.05, 1.0)):
-    """Muuttaa materiaalin läpikuultavaksi nailoniksi."""
-    materiaali.blend_method = 'BLEND'
+    """Muuttaa materiaalin läpikuultavaksi nailoniksi (yhteensopiva Blender 4.2 / 5.3 Eevee Nextin kanssa)."""
+    if hasattr(materiaali, "blend_method"):
+        materiaali.blend_method = 'BLEND'
     materiaali.use_nodes = True
     bsdf = materiaali.node_tree.nodes.get("Principled BSDF")
     if bsdf:
         bsdf.inputs["Base Color"].default_value = vari
         bsdf.inputs["Alpha"].default_value = alpha_arvo
         bsdf.inputs["Roughness"].default_value = 0.35
+
 
 
 def lisaa_vaatefysiikka(hame_obj, pin_group_nimi="Pin_Waist", tuulen_voimakkuus=0):
