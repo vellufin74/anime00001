@@ -19,7 +19,7 @@ if "glTF_not_exported" in bpy.data.collections:
 bpy.ops.object.shade_smooth()
 btools.valmistele_perusvartalo(bpy.data.objects["Body"])
 
-# 85 mm muotokuvakamera ja pehmeä 180 W sivuvalo
+# 1. Kokovartalokuva (85 mm muotokuvakamera + 180 W sivuvalo)
 bpy.ops.object.camera_add(location=(0, -4.2, 0.92), rotation=(math.radians(90), 0, 0))
 cam = bpy.context.active_object
 cam.data.lens = 85
@@ -37,11 +37,7 @@ btools.viimeistele_aikuinen_anatomia_ja_iho(
     "C:/GitHub/GitHub_Clone/anime00001/esikatselu_vaihe1_korjattu.png"
 )
 
-bpy.data.objects.remove(cam, do_unlink=True)
-bpy.data.objects.remove(light, do_unlink=True)
-bpy.ops.wm.save_as_mainfile(filepath="C:/GitHub/GitHub_Clone/anime00001/02_Valmiit_Perushahmot/Ihmiset/girl0001_pohja.blend")
-
-# Lähikuva viistosti alakulmasta + pehmeä alavalo haarovälin tarkistukseen
+# 2. Lähikuva viistosti alakulmasta haarovälin tarkistukseen
 cam.location = (0.28, -0.75, 0.58)
 cam.rotation_euler = (math.radians(114), 0, math.radians(20))
 cam.data.lens = 65
@@ -54,7 +50,7 @@ alavalo.data.size = 0.8
 bpy.context.scene.render.filepath = "C:/GitHub/GitHub_Clone/anime00001/esikatselu_nivuset.png"
 bpy.ops.render.render(write_still=True)
 
-# Siivotaan kaikki väliaikaiset kamerat ja valot ennen peruspohjan tallennusta
+# 3. Siivotaan väliaikaiset kamerat ja valot ja tallennetaan puhdas peruspohja
 bpy.data.objects.remove(cam, do_unlink=True)
 bpy.data.objects.remove(light, do_unlink=True)
 bpy.data.objects.remove(alavalo, do_unlink=True)
